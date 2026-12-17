@@ -88,6 +88,7 @@ export async function hairEditMask(map: LabelMap, width: number, height: number,
   return sharp(Buffer.from(m), { raw: { width: g.w, height: g.h, channels: 1 } })
     .resize(width, height, { kernel: "cubic" })
     .blur(Math.max(1, width * 0.006))
+    .extractChannel(0) // sharp promotes single-channel input to sRGB; keep exactly one byte per pixel
     .raw()
     .toBuffer();
 }

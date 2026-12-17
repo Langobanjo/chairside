@@ -76,7 +76,8 @@ export async function createConsultation(userId: string, input: { consentVersion
     status: "capturing",
     consentId,
     demoPersona: input.demoPersona ?? null,
-    preferences: {},
+    // Demo subjects get a plausible self-report so texture isn't a blind guess.
+    preferences: input.demoPersona ? { selfReportedTexture: "wavy", stylingMinutes: 5 } : {},
     resultEnc: null,
     heroCutId: null,
     faceShapeLabel: null,

@@ -34,9 +34,12 @@ export const DEMO_PERSONAS: Persona[] = [
 ];
 
 export const DEMO_IMAGE = { width: 600, height: 800 } as const;
-const LW = 120,
-  LH = 160; // label map size
+const LW = 128,
+  LH = 171; // label map size
 const K = LW / DEMO_IMAGE.width;
+/** Subject scale: 1 = selfie-close; 0.62 frames the head like a real 5 ft (1.5 m) shot. */
+const ZOOM = 0.62;
+const ZC = { x: 300, y: 330 }; // zoom origin
 
 const allPass = (angle: Angle): QualityReport => ({
   angle,
@@ -58,9 +61,9 @@ export function demoLandmarks(p: Persona): Landmark[] {
   const yNose = C[2]![1];
   const yChin = C[152]![1];
   const yTop = C[10]![1];
-  const s = 8.6; // px per model unit
-  const cx = 300,
-    cy = 330;
+  const s = 8.6 * ZOOM; // px per model unit
+  const cx = ZC.x,
+    cy = ZC.y;
   return C.map(([x, y, z]) => {
     let X = x,
       Y = y;
@@ -90,14 +93,16 @@ function inPoly(x: number, y: number, poly: { x: number; y: number }[]) {
 
 function paint(fn: (x: number, y: number) => SegClass): LabelMap {
   const out = new Uint8Array(LW * LH);
-  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) out[y * LW + x] = fn(x / K, y / K); // fn gets image px
+  // fn draws in un-zoomed image px; map each label pixel back through the zoom.
+  for (let y = 0; y < LH; y++)
+    for (let x = 0; x < LW; x++) out[y * LW + x] = fn((x / K - ZC.x) / ZOOM + ZC.x, (y / K - ZC.y) / ZOOM + ZC.y);
   return encodeLabelMap(out, LW, LH);
 }
 
 export function demoFrontLabels(p: Persona, lm: Landmark[]): LabelMap {
   const W = DEMO_IMAGE.width,
     H = DEMO_IMAGE.height;
-  const P = (i: number) => ({ x: lm[i]!.x * W, y: lm[i]!.y * H });
+  const P = (i: number) => ({ x: (lm[i]!.x * W - ZC.x) / ZOOM + ZC.x, y: (lm[i]!.y * H - ZC.y) / ZOOM + ZC.y });
   const oval = FACE_OVAL.map(P);
   const glab = P(9),
     sub = P(2),
