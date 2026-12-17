@@ -1,0 +1,39 @@
+// Zero-install dev environment for GitHub Codespaces (also works with VS Code Dev Containers).
+// Create a codespace and the app starts by itself and opens in a new browser tab.
+{
+  "name": "Chairside",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+
+  // The smallest machine is enough, and it uses free hours most slowly.
+  "hostRequirements": { "cpus": 2 },
+
+  "containerEnv": {
+    // Corepack fetches the pnpm version pinned in package.json without asking.
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+
+  // Once, when the codespace is created: enable pnpm, install dependencies,
+  // and create apps/web/.env.local from the example if it doesn't exist yet.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  // Every time the codespace is opened (including after a stop/restart): start the app in a
+  // visible terminal so logs and errors are on screen. Safe to run twice.
+  "postAttachCommand": "bash .devcontainer/start.sh",
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Chairside app",
+      "onAutoForward": "openBrowser"
+      // Visibility stays private (the default): the app handles biometric data.
+    }
+  },
+
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "bradlc.vscode-tailwindcss"]
+    }
+  }
+}

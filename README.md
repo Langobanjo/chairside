@@ -1,5 +1,14 @@
 # Chairside
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Langobanjo/chairside?quickstart=1)
+
+### Try it in your browser
+1. Click the **Open in GitHub Codespaces** button above, then **Create codespace** (sign in to GitHub if asked).
+2. Wait about 2 minutes the first time while it sets itself up. You don't need to type anything.
+3. The app opens in a new browser tab by itself. If it doesn't, click **Ports** at the bottom of the screen, then the globe icon next to **Chairside app**.
+4. Click one of the demo heads (Alex, Sam or Jordan) to see a full consultation.
+5. When you're done, go to [github.com/codespaces](https://github.com/codespaces), click **…** next to your codespace, then **Stop codespace**, to save your free hours.
+
 **A stylist-grade haircut consultation for men.** Four guided photos go in. Out come your face
 and head shape, the cuts that suit you and why, a barber-ready Cut Card with guards, lengths and
 technique, and previews of the cut on your own head.
