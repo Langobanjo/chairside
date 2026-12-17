@@ -1,0 +1,16 @@
+{
+  "name": "chairside",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "turbo run dev --filter=@chairside/web",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "seed:sql": "pnpm --filter @chairside/core run seed:sql"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17",
+    "typescript": "^5.9.0"
+  }
+}
